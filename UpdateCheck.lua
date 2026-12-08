@@ -293,7 +293,7 @@ local deleteFiles = { }
 for name, data in pairs(localFiles) do
 	data.name = name
 	local unSanitizedName = name:gsub(" ", "{space}")
-	if not remoteFiles[name] and not remoteFiles[unSanitizedName] and not unSanitizedName == "UpdateCheck.lua" then
+	if not remoteFiles[name] and not remoteFiles[unSanitizedName] and unSanitizedName ~= "UpdateCheck.lua" then
 		table.insert(deleteFiles, data)
 	end
 end
