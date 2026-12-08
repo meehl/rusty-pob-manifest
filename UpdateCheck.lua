@@ -142,6 +142,24 @@ else
 	gameVersion = 1
 end
 
+-- Remove leftover Abyss Timeless Jewel data files.
+-- Older copies of this script contained a bug that caused files removed from the
+-- manifest to not be deleted. This caused crashes for builds using these jewels.
+-- TODO: remove once installations have migrated to newer version.
+if gameVersion == 1 then
+	local legacyJewelFiles = { "AbyssAmanamu", "AbyssKurgal", "AbyssTecrod", "AbyssUlaman", "AbyssZorath" }
+	for _, name in ipairs(legacyJewelFiles) do
+		local base = scriptPath.."/Data/TimelessJewelData/"..name
+		local replacement = io.open(base..".zip.part0", "rb")
+		if replacement then
+			replacement:close()
+			if os.remove(base..".zip") then
+				ConPrintf("Removed outdated timeless jewel data file '%s.zip'", name)
+			end
+		end
+	end
+end
+
 -- Download and process remote manifest
 local remoteVer
 local remoteFiles = { }
