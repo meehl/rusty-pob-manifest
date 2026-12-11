@@ -16,5 +16,6 @@ compat["0.22.0"] = "0.2.18"
 compat["0.23.0"] = "0.2.18"
 compat["0.23.1"] = "0.2.18"
 compat["0.24.0"] = "0.3.5"
+compat["0.25.0"] = "0.3.5-update"
 
 return compat
